@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: manipulation;
+  }
+}
+
+.hud-safe-pad {
+  padding-top: max(0.45rem, env(safe-area-inset-top));
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.font-display {
+  font-family: "Cinzel", "Noto Sans Thai", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes dmgFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.92);
+  }
+}
+
+.dmg-popup {
+  animation: dmgFloatUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes knightSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes aetherFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 10px 26px rgba(245, 158, 11, 0.35));
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+    filter: drop-shadow(0 16px 34px rgba(56, 189, 248, 0.45));
+  }
+}
+
+.aether-logo-float {
+  animation: aetherFloat 4.2s ease-in-out infinite;
+}
+
+/* Knight & God Era — Obsidian & Forged Gold Surfaces (no backdrop-filter) */
+.knight-panel {
+  background: linear-gradient(165deg, rgba(19, 21, 30, 0.94) 0%, rgba(10, 11, 17, 0.96) 100%);
+  border: 1.5px solid rgba(212, 169, 86, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 232, 174, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 10px 24px -6px rgba(0, 0, 0, 0.78);
+}
+
+.divine-panel {
+  background: linear-gradient(165deg, rgba(16, 26, 44, 0.94) 0%, rgba(9, 14, 24, 0.96) 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 0 20px -4px rgba(56, 189, 248, 0.35),
+    0 10px 24px -6px rgba(0, 0, 0, 0.78);
+}
+
+.tactile-hud-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform;
+  transition:
+    transform 95ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 120ms ease,
+    opacity 120ms ease;
+}
+
+.tactile-hud-btn:active {
+  transform: scale(0.91);
+}
+
+@layer components {
+  .knight-btn {
+    position: relative;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    transition:
+      transform 105ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .knight-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(254, 243, 199, 0.22) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-160%) skewX(-22deg);
+    pointer-events: none;
+  }
+
+  .knight-btn:hover::after {
+    animation: knightSheen 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .knight-btn:active {
+    transform: scale(0.95);
+  }
+
+  .knight-ornate-btn {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: auto;
+    min-width: fit-content;
+    max-width: 100%;
+    min-height: 2.2rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 0.65rem;
+    line-height: 1.35;
+    text-align: center;
+    background-color: #19120b;
+    background-image: linear-gradient(
+      180deg,
+      rgba(62, 44, 25, 0.97) 0%,
+      rgba(34, 24, 14, 0.98) 52%,
+      rgba(19, 13, 8, 0.99) 100%
+    );
+    background-clip: padding-box;
+    border: 1.5px solid rgba(214, 168, 86, 0.82);
+    outline: none;
+    box-shadow:
+      inset 0 1px 0 rgba(254, 232, 174, 0.32),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+      0 4px 12px rgba(0, 0, 0, 0.72);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.96);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    transition:
+      transform 105ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .knight-ornate-btn::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: calc(0.65rem - 2px);
+    border: 1px solid rgba(253, 224, 155, 0.16);
+    pointer-events: none;
+  }
+
+  .knight-ornate-btn:hover:not(:disabled) {
+    border-color: rgba(251, 211, 125, 0.98);
+    filter: brightness(1.1);
+    box-shadow:
+      inset 0 1px 0 rgba(254, 243, 199, 0.44),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+      0 0 12px rgba(251, 191, 36, 0.42),
+      0 4px 14px rgba(0, 0, 0, 0.78);
+  }
+
+  .knight-ornate-btn:active:not(:disabled) {
+    transform: scale(0.96);
+    filter: brightness(1.16);
+    box-shadow:
+      inset 0 1px 0 rgba(254, 243, 199, 0.5),
+      0 0 14px rgba(251, 191, 36, 0.55);
+  }
+
+  .knight-ornate-btn:disabled {
+    opacity: 0.52;
+    filter: saturate(0.5);
+  }
+
+  .knight-ornate-btn-active {
+    background-image: linear-gradient(
+      180deg,
+      rgba(108, 73, 27, 0.98) 0%,
+      rgba(66, 42, 14, 0.98) 52%,
+      rgba(36, 22, 8, 0.99) 100%
+    );
+    border-color: rgba(251, 191, 36, 0.96);
+    box-shadow:
+      inset 0 1px 0 rgba(254, 243, 199, 0.48),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+      0 0 14px rgba(245, 158, 11, 0.45),
+      0 5px 14px rgba(0, 0, 0, 0.78);
+  }
+}
+
+/* Square forged-gold notched skill slot (modeled on reference HUD 4390.png) */
+.knight-ornate-slot {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, rgba(44, 33, 24, 0.96) 0%, rgba(16, 12, 9, 0.98) 72%, rgba(9, 7, 5, 0.99) 100%);
+  border: 1.5px solid rgba(196, 148, 72, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(250, 214, 134, 0.22),
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 5px 14px rgba(0, 0, 0, 0.8);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transition:
+    transform 95ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.knight-ornate-slot:hover:not(:disabled) {
+  border-color: rgba(245, 198, 108, 0.96);
+  filter: brightness(1.08);
+}
+
+.knight-ornate-slot:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.knight-ornate-slot-active {
+  border-color: rgba(251, 191, 36, 0.95);
+  box-shadow:
+    inset 0 0 0 1px rgba(254, 243, 199, 0.45),
+    0 0 14px rgba(245, 158, 11, 0.45),
+    0 5px 14px rgba(0, 0, 0, 0.82);
+}
+
+.knight-ornate-slot-divine {
+  background: radial-gradient(circle at 50% 35%, rgba(28, 42, 68, 0.96) 0%, rgba(12, 18, 32, 0.98) 75%, rgba(8, 11, 20, 0.99) 100%);
+  border-color: rgba(125, 211, 252, 0.88);
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 242, 254, 0.34),
+    0 0 14px rgba(56, 189, 248, 0.4),
+    0 5px 14px rgba(0, 0, 0, 0.82);
+}
+
+.knight-slot-diamond {
+  background: linear-gradient(145deg, #2d2116 0%, #140e09 100%);
+  border: 1.5px solid #d4a652;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(254, 243, 199, 0.35);
+}
+
+.knight-slot-diamond-divine {
+  background: linear-gradient(145deg, #1a2d49 0%, #0b1322 100%);
+  border: 1.5px solid #7dd3fc;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+/* Circular metallic gold-rimmed medallion for HUD actions and top-right menus */
+.knight-hud-circle-ring {
+  background: radial-gradient(circle at 32% 28%, rgba(58, 43, 28, 0.96) 0%, rgba(22, 16, 11, 0.98) 66%, rgba(10, 8, 6, 0.99) 100%);
+  border: 2px solid #c9994a;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(253, 224, 155, 0.28),
+    inset 0 3px 8px rgba(0, 0, 0, 0.85),
+    0 6px 16px rgba(0, 0, 0, 0.88);
+}
+
+.knight-hud-circle-ring-divine {
+  background: radial-gradient(circle at 32% 28%, rgba(34, 54, 86, 0.96) 0%, rgba(14, 23, 40, 0.98) 68%, rgba(8, 12, 22, 0.99) 100%);
+  border: 2px solid #7dd3fc;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(224, 242, 254, 0.35),
+    0 0 16px rgba(56, 189, 248, 0.42),
+    0 6px 16px rgba(0, 0, 0, 0.88);
+}
+
+/* Curved metallic-bronze bottom nameplate ribbon for HUD medallions */
+.knight-hud-ribbon {
+  background: linear-gradient(180deg, #3b2b1a 0%, #20160d 52%, #130d08 100%);
+  border: 1px solid rgba(217, 169, 82, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 232, 174, 0.32),
+    0 3px 7px rgba(0, 0, 0, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knight-btn::after {
+    display: none;
+  }
+  .knight-btn,
+  .knight-ornate-btn,
+  .knight-ornate-slot,
+  .tactile-hud-btn {
+    transition: none;
+  }
+}
+
+.bag-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 169, 86, 0.72) rgba(16, 13, 11, 0.85);
+}
+
+.bag-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bag-scroll::-webkit-scrollbar-track {
+  background: rgba(16, 13, 11, 0.88);
+  border-radius: 4px;
+}
+
+.bag-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(245, 198, 108, 0.85), rgba(168, 120, 48, 0.85));
+  border-radius: 4px;
+  border: 1px solid rgba(254, 243, 199, 0.3);
+}
+
+.bag-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.95);
+}
